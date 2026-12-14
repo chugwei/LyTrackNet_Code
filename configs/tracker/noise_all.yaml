@@ -1,0 +1,4 @@
+# Ablation of the motion model (Table tab:identity): all three regimes of Eq. (13) (the default of the paper).
+inherit: ../lytracknet.yaml
+tracker:
+  process_noise: all

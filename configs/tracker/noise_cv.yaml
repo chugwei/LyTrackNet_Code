@@ -1,0 +1,4 @@
+# Ablation of the motion model (Table tab:identity): constant-velocity extrapolation, no Kalman filter.
+inherit: ../lytracknet.yaml
+tracker:
+  process_noise: cv

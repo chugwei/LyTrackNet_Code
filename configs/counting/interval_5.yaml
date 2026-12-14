@@ -1,0 +1,5 @@
+# SSIM stride sweep (Sec. IV-C4): the similarity is sampled every 5 frames
+# instead of every 10. The window still holds the five most recent scores.
+inherit: ../lytracknet.yaml
+counting:
+  sample_interval: 5

@@ -1,0 +1,5 @@
+# Ablation of the second-stage association metric (Table tab:metrics): EIoU.
+# The threshold stays at the paper's 0.50; losses are mapped to similarities with (v + 1) / 2.
+inherit: ../lytracknet.yaml
+tracker:
+  metric: eiou

@@ -1,0 +1,6 @@
+# Model 3 of Table tab:ablation: YOLOv8s with the P2 scale and MSCAM.
+inherit: ../lytracknet.yaml
+detector:
+  p2: true
+  mscam: true
+  c2f_irmb: false

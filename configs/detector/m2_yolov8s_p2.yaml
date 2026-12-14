@@ -1,0 +1,6 @@
+# Model 2 of Table tab:ablation: YOLOv8s with the P2 small-object scale.
+inherit: ../lytracknet.yaml
+detector:
+  p2: true
+  mscam: false
+  c2f_irmb: false

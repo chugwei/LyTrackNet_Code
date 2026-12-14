@@ -1,0 +1,6 @@
+# Loop-closure stopping as described in the paper (Sec. III-C4, Eq. 14).
+# Every value is the inherited default; the file names the "stop on" arm of the
+# ablation explicitly.
+inherit: ../lytracknet.yaml
+counting:
+  auto_stop: true

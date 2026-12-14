@@ -1,0 +1,5 @@
+# Trigger-threshold sweep (Sec. IV-C4): the peak similarity in the window must
+# exceed 0.65 instead of 0.60.
+inherit: ../lytracknet.yaml
+counting:
+  trigger_threshold: 0.65

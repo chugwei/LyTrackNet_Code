@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+runs/
+*.pt
+*.pth
+*.onnx
+
+# Fetched by scripts/fetch_third_party.py; their licences do not allow redistribution.
+third_party/EMCAD/
+third_party/EMO/

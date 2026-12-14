@@ -1,0 +1,6 @@
+# Model 5 of Table tab:ablation, LyFocusDet: YOLOv8s with the P2 scale, MSCAM and C2f_iRMB.
+inherit: ../lytracknet.yaml
+detector:
+  p2: true
+  mscam: true
+  c2f_irmb: true

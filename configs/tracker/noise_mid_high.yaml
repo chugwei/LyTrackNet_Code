@@ -1,0 +1,4 @@
+# Ablation of the motion model (Table tab:identity): medium- and high-speed multipliers; the low regime uses the medium one.
+inherit: ../lytracknet.yaml
+tracker:
+  process_noise: mid_high

@@ -1,0 +1,4 @@
+# Camera motion compensation off (Sec. IV-C3: without CMC and adaptive Q; without CMC alone).
+inherit: ../lytracknet.yaml
+tracker:
+  cmc: false

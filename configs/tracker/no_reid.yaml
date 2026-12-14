@@ -1,0 +1,6 @@
+# Appearance features off (DeepOCSort with embedding_off): the tracker runs on cached detections
+# alone, no frames and no FastReID checkpoint are needed.
+inherit: ../lytracknet.yaml
+tracker:
+  reid:
+    enabled: false

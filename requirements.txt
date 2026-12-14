@@ -1,0 +1,27 @@
+# Dependencies of LyTrackNet, installed with ``pip install -r requirements.txt``.
+#
+# The versions on the right are the ones this package was tested with (Python 3.13, CPU only).
+# Other versions were not tested. The paper used Python 3.10, PyTorch 2.5.1 and CUDA 11.8:
+# for a GPU, install torch and torchvision first from https://download.pytorch.org/whl/cu118,
+# then run this file.
+
+numpy>=1.24,<3        # 2.4.6
+torch>=2.0            # 2.12.0
+torchvision>=0.15     # 0.27.0
+opencv-python>=4.8    # 4.13.0
+ultralytics>=8.4,<8.5 # 8.4.53  the model builder of LyFocusDet is tied to this series (lytrack/detector/register.py)
+PyYAML>=6.0           # 6.0.3
+scipy>=1.10           # 1.17.1
+scikit-image>=0.21    # 0.26.0  the SSIM of Eq. 14
+filterpy>=1.4.5       # 2.0.0   Kalman filter of DeepOCSort
+lapx>=0.5             # 0.9.4   provides the ``lap`` module that DeepOCSort imports
+timm>=0.9             # 1.0.32  imported by the EMCAD and EMO sources fetched by scripts/fetch_third_party.py
+einops>=0.7           # 0.8.2   imported by the EMO source
+pytest>=7.0           # 9.1.1   the tests and scripts/run_smoke.py
+
+# Optional: the appearance features of the tracker (Sec. III-C1, FastReID sbs-R50).
+# Apache-2.0, https://github.com/JDAI-CV/fast-reid. The package pins torch 1.13.1, so install it
+# without its dependencies and add the three it needs here:
+#     pip install fastreid==1.4.0 --no-deps
+#     pip install tabulate termcolor yacs
+# Without it run with ``--set tracker.reid.enabled=false``. Tested with fastreid 1.4.0.

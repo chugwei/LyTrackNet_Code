@@ -1,0 +1,72 @@
+# LyTrackNet default configuration.
+# Default values; the equation or table of the paper behind a value is noted next to the key.
+# Any key can be overridden on the command line with --set a.b=c, and ablation
+# configurations inherit this file and change only a few keys.
+
+output:
+  root: runs            # all outputs are written below this directory
+
+detector:               # LyFocusDet (Sec. III-B, IV-A2, Table tab:ablation)
+  model: null           # path to a model YAML; null = build from the three switches below
+  p2: true              # P2 small-object scale (Model 2+)
+  mscam: true           # MSCAM feature recalibration (Model 3+)
+  c2f_irmb: true        # C2f_iRMB blocks (Model 4+)
+  weights: null         # trained .pt to load for inference or validation
+  pretrained: yolov8s.pt  # COCO-pretrained initialisation for fine-tuning
+  imgsz: 640            # detector input, padded to a square (Sec. III-A, IV-A2)
+  conf: 0.25            # confidence threshold for P, R and inference (IV-A2, IV-A3)
+  iou: 0.5              # NMS IoU (IV-A2)
+  device: auto          # auto | cpu | cuda
+  train:
+    epochs: 300         # "up to 300 epochs" (IV-A2)
+    patience: 50        # early stopping (IV-A2)
+    batch: 16
+    optimizer: SGD
+    lr0: 0.001          # initial learning rate
+    lrf: 0.01           # final lr = lr0 * lrf = 1e-5, linear decay
+    momentum: 0.937
+    weight_decay: 0.0005
+    seed: 0
+
+tracker:                # improved DeepOCSort (Sec. III-C1 to III-C3)
+  det_thresh: 0.6       # detections below this confidence are not tracked (DeepOCSort default);
+                        # the detector's own threshold is detector.conf
+  metric: gaussian      # iou | diou | ciou | eiou | siou | giou | gaussian  (Table tab:metrics, Eq. 7-10)
+  first_stage_threshold: 0.3    # IoU gate of the first (cascaded) association; DeepOCSort default
+  second_stage_threshold: 0.5   # matching threshold of the second-stage association (Sec. III-C2)
+  gaussian:             # Eq. (10)
+    sigma_x: 0.05
+    sigma_y: 0.05
+    alpha: 0.30
+    beta: 0.60
+  process_noise: all    # cv | fixed | low_mid | mid_high | all  (Table tab:identity, Eq. 11-13)
+  adaptive:             # Eq. (11)-(13); speeds and Q in pixels of the 640 x 640 detector input
+    tau_low: 1.5        # px per frame
+    tau_high: 6.0       # px per frame
+    lambda_xy: {low: 0.3, mid: 1.0, high: 2.8}
+    lambda_s: {low: 0.3, mid: 1.0, high: 2.2}
+    q_base_xy: 0.35     # px^2
+    q_base_s: 0.10
+  cmc: true             # camera motion compensation (Sec. III-C1)
+  track_buffer: 30      # frames an unmatched track is kept (Sec. III-C1)
+  reid:
+    enabled: true       # FastReID appearance embeddings (Sec. III-C1)
+    backend: fastreid
+    model: sbs_R50
+    weights: null       # path to the FastReID checkpoint (e.g. msmt_sbs_R50.pth)
+
+counting:               # SSIM loop-closure stopping (Sec. III-C4, Eq. 14)
+  auto_stop: true
+  sample_interval: 10   # SSIM every 10 frames
+  template_size: 256    # first frame stored as a 256 x 256 grayscale template
+  arm_threshold: 0.35   # armed at the first sample below 0.35 after t_min
+  trigger_threshold: 0.60
+  t_min: 150            # frames
+  window: 5             # five most recent scores
+
+evaluation:             # Sec. IV-A3, Eq. 15-17
+  conf: 0.25
+  bootstrap_samples: 100000
+  bootstrap_seed: 2026
+  wilcoxon: exact_two_sided
+  trackeval_metrics: [HOTA, MOTA, IDF1, IDSW]

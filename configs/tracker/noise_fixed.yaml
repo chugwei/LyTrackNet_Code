@@ -1,0 +1,4 @@
+# Ablation of the motion model (Table tab:identity): fixed baseline Q (lambda = 1 at every speed).
+inherit: ../lytracknet.yaml
+tracker:
+  process_noise: fixed

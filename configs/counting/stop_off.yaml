@@ -1,0 +1,5 @@
+# Automatic stopping disabled: the count covers the whole video ("with automatic
+# stopping disabled" in Sec. IV-C4). No SSIM is computed.
+inherit: ../lytracknet.yaml
+counting:
+  auto_stop: false

@@ -1,0 +1,8 @@
+# Synthetic litchi detection set written by lytrack.data.synthetic (seed 0).
+# Paths are relative to this file; the split is tree-disjoint (see split.csv).
+train: images/train
+val: images/val
+test: images/test
+nc: 1
+names:
+  0: litchi

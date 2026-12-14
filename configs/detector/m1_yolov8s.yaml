@@ -1,0 +1,6 @@
+# Model 1 of Table tab:ablation: the YOLOv8s baseline (no P2 scale, no MSCAM, no C2f_iRMB).
+inherit: ../lytracknet.yaml
+detector:
+  p2: false
+  mscam: false
+  c2f_irmb: false

@@ -1,0 +1,3 @@
+# Third-party sources and the example data are stored byte for byte, whatever the platform.
+third_party/** -text
+examples/** -text
