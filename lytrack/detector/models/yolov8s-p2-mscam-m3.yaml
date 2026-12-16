@@ -1,5 +1,5 @@
 # Model 3 of the ablation table (Table tab:ablation): YOLOv8s with the P2 small-object
-# scale and one MSCAM (Eq. 1-5) right after SPPF, as drawn in Fig. 3. C2f blocks
+# scale and one MSCAM (Eq. 1-5) right after SPPF, as drawn in Fig. 2. C2f blocks
 # stay. The file name fixes the scale: yolov8s -> depth 0.33, width 0.50.
 
 # Parameters

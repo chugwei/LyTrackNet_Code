@@ -187,7 +187,7 @@ def test_process_noise_modes_change_the_output(sequence):
 def test_tracker_options_merge_defaults_and_validate():
     options = tracker_options(read_config(["tracker.metric=siou", "tracker.process_noise=fixed"]))
     assert options.metric == "siou" and options.process_noise == "fixed"
-    assert options.first_stage_threshold == 0.3 and options.det_thresh == 0.6      # DeepOCSort defaults
+    assert options.first_stage_threshold == 0.3 and options.det_thresh == 0.25     # aligned with detector.conf
     assert options.second_stage_threshold == 0.5 and options.track_buffer == 30    # paper
     assert options.adaptive.tau_low == 1.5 and options.gaussian.alpha == 0.30
     bare = tracker_options(None)

@@ -269,7 +269,7 @@ class PluggableEmbeddingComputer(_up.embedding.EmbeddingComputer):
 
 
 class LyOCSort(OCSort):
-    """DeepOCSort with the LyTrackNet extensions as switches (Fig. 6).
+    """DeepOCSort with the LyTrackNet extensions as switches (Fig. 5).
 
     ``LyOCSort(det_thresh, iou_threshold=0.3, asso_func="iou", embedding_off=True,
     second_stage_threshold=0.3, process_noise="deepocsort")`` is the original tracker. The

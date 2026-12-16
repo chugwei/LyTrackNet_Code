@@ -29,8 +29,7 @@ detector:               # LyFocusDet (Sec. III-B, IV-A2, Table tab:ablation)
     seed: 0
 
 tracker:                # improved DeepOCSort (Sec. III-C1 to III-C3)
-  det_thresh: 0.6       # detections below this confidence are not tracked (DeepOCSort default);
-                        # the detector's own threshold is detector.conf
+  det_thresh: 0.25      # confidence threshold for tracked detections, aligned with detector.conf (Sec. IV-A2)
   metric: gaussian      # iou | diou | ciou | eiou | siou | giou | gaussian  (Table tab:metrics, Eq. 7-10)
   first_stage_threshold: 0.3    # IoU gate of the first (cascaded) association; DeepOCSort default
   second_stage_threshold: 0.5   # matching threshold of the second-stage association (Sec. III-C2)

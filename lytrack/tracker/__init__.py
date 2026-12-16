@@ -58,7 +58,7 @@ __all__ = [
 # ``first_stage_threshold`` is the IoU gate of the first (cascaded) association; the second-stage
 # threshold (0.50) is ``tracker.second_stage_threshold`` in the default configuration.
 DEFAULTS: Dict = {
-    "det_thresh": 0.6,
+    "det_thresh": 0.25,
     "first_stage_threshold": 0.3,
     "min_hits": 3,
     "inertia": 0.2,
@@ -176,7 +176,7 @@ def build_tracker(meta: SequenceMeta, cfg=None, *, backend="config") -> LyOCSort
     else:
         embedder = backend
     return LyOCSort(
-        options.get("det_thresh", 0.6),
+        options.get("det_thresh", 0.25),
         max_age=int(options.get("track_buffer", 30)),
         min_hits=int(options.get("min_hits", 3)),
         iou_threshold=float(options.get("first_stage_threshold", 0.3)),

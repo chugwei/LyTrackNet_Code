@@ -1,6 +1,6 @@
 # Model 4 of the ablation table (Table tab:ablation): YOLOv8s with the P2 small-object
 # scale and every C2f replaced by C2f_iRMB (Eq. 6): four in the backbone and six in
-# the neck, as drawn in Fig. 3. No MSCAM.
+# the neck, as drawn in Fig. 2. No MSCAM.
 # The file name fixes the scale: yolov8s -> depth 0.33, width 0.50.
 
 # Parameters

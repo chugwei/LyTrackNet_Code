@@ -1,6 +1,6 @@
 # LyTrackNet
 
-Source code of *LyTrackNet*: fruit counting from a handheld video that walks around a litchi tree.
+Source code of *LyTrackNet*: visible-fruit counting from a handheld smartphone video that walks around a litchi tree.
 
 - `lytrack/detector/`: LyFocusDet, a YOLOv8s detector with a P2 small-object scale, MSCAM attention and C2f_iRMB blocks.
 - `lytrack/tracker/`: DeepOCSort with Gaussian IoU association and speed-adaptive Kalman process noise.

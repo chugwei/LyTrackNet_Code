@@ -1,7 +1,7 @@
 # LyFocusDet, Model 5 of the ablation table (Table tab:ablation) and the detector of
 # Table tab:detection: YOLOv8s with the P2 small-object scale (Sec. III-B3), one
 # MSCAM (Eq. 1-5) right after SPPF, and every C2f replaced by C2f_iRMB (Eq. 6):
-# four in the backbone and six in the neck, as drawn in Fig. 3.
+# four in the backbone and six in the neck, as drawn in Fig. 2.
 # The file name fixes the scale: yolov8s -> depth 0.33, width 0.50.
 # Internal options of the two blocks: lytrack/detector/modules.py (DEFAULTS).
 

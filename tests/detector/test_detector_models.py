@@ -257,7 +257,7 @@ def test_forward_once():
     assert torch.isfinite(decoded).all()
     kinds = _kinds(net)
     assert kinds[:11] == ["Conv", "Conv", "C2f_iRMB", "Conv", "C2f_iRMB", "Conv", "C2f_iRMB", "Conv", "C2f_iRMB", "SPPF", "MSCAM"]
-    assert kinds.count("C2f_iRMB") == 10 and kinds.count("C2f") == 0 and kinds.count("MSCAM") == 1  # Fig. 3
+    assert kinds.count("C2f_iRMB") == 10 and kinds.count("C2f") == 0 and kinds.count("MSCAM") == 1  # Fig. 2
     assert net.model[27].f == [-1, 9]  # the last Concat takes the SPPF output, not MSCAM's
 
 
